@@ -1,0 +1,67 @@
+﻿@{
+    ViewData["Title"] = "Login";
+}
+
+<div class="login-wrapper">
+
+    <div class="glass-card">
+
+        <h1>Welcome Back 👋</h1>
+
+        <p>
+            Login to ShopersSTOP
+        </p>
+
+        @if (ViewBag.Message != null)
+        {
+            <div class="alert alert-danger">
+                @ViewBag.Message
+            </div>
+        }
+
+        <form asp-controller="Account"
+              asp-action="Login"
+              method="post">
+
+            <input type="email"
+                   class="modern-input"
+                   name="email"
+                   placeholder="Email Address">
+
+            <input type="password"
+                   class="modern-input"
+                   name="password"
+                   placeholder="Password">
+
+            <button type="submit"
+                    class="login-button">
+                Login
+            </button>
+
+        </form>
+
+        <div class="divider">
+            OR
+        </div>
+
+        <button class="google-btn">
+            🔵 Continue with Google
+        </button>
+
+        <button class="apple-btn">
+            🍎 Continue with Apple
+        </button>
+
+        <p class="signup-link">
+            Don't have an account?
+
+            <a asp-controller="Account"
+               asp-action="Register">
+                Create Account
+            </a>
+
+        </p>
+
+    </div>
+
+</div>

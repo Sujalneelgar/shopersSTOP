@@ -1,0 +1,331 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - ShopersSTOP</title>
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Google Fonts: Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+    <!-- Lucide Icons (synchronous load so icons are ready immediately) -->
+    <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+
+    <style>
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+        }
+
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: #f1f5f9;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 4px;
+        }
+
+            ::-webkit-scrollbar-thumb:hover {
+                background: #94a3b8;
+            }
+    </style>
+</head>
+<body class="bg-slate-20 text-slate-900 antialiased flex flex-col min-h-screen">
+
+    <!-- Top Announcement Bar -->
+   <marquee> <div class="bg-slate-900 text-white text-xs py-2 px-4 text-center font-medium tracking-wide">
+        FREE EXPRESS SHIPPING ON ORDERS OVER ₹1,499 &nbsp;|&nbsp; USE CODE: <span class="text-amber-400 font-bold">STOP20</span>
+    </div></marquee>
+
+    <!-- Sticky Glassmorphism Navbar -->
+    <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200/80">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16 gap-3">
+
+                <!-- Brand Logo -->
+                <a asp-area="" asp-controller="Home" asp-action="Index" class="flex items-center gap-2 shrink-0">
+                    <div class="w-9 h-9 bg-indigo-600 rounded-xl flex items-center justify-center text-white font-extrabold text-lg shadow-sm">
+                        S
+                    </div>
+                    <span class="text-xl font-extrabold tracking-tight text-slate-900">
+                        Shopers<span class="text-indigo-600">STOP</span>
+                    </span>
+                </a>
+
+                <!-- Desktop Search Bar -->
+                <div class="hidden md:flex flex-1 max-w-sm mx-3">
+                    <div class="relative w-full">
+                        <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+                        <input type="text" id="searchInput" placeholder="Search sneakers, watches, phones..."
+                               class="w-full pl-10 pr-4 py-2 bg-slate-100 border border-transparent focus:bg-white focus:border-indigo-500 focus:ring-2 focus:ring-indigo-200 rounded-full text-sm transition outline-none" />
+                    </div>
+                </div>
+
+                <!-- Navigation & Actions -->
+                <div class="flex items-center gap-2 sm:gap-3 shrink-0">
+                    <nav class="hidden xl:flex items-center gap-5 text-sm font-semibold text-slate-600 mr-1">
+                        <a href="/?category=All#products-section" data-quick-cat="All" class="quick-cat-link hover:text-indigo-600 transition">New Arrivals</a>
+                        <a href="/?category=Footwear#products-section" data-quick-cat="Footwear" class="quick-cat-link hover:text-indigo-600 transition">Footwear</a>
+                        <a href="/?category=Apparel#products-section" data-quick-cat="Apparel" class="quick-cat-link hover:text-indigo-600 transition">Apparel</a>
+                        <a href="/?category=Electronics#products-section" data-quick-cat="Electronics" class="quick-cat-link hover:text-indigo-600 transition">Electronics</a>
+                    </nav>
+
+                    <!-- Cart Button -->
+                    <button id="cartOpenBtn" type="button" class="relative p-2.5 text-slate-700 hover:bg-slate-100 rounded-full transition shrink-0" aria-label="Open Cart">
+                        <i data-lucide="shopping-bag" class="w-5 h-5"></i>
+                        <span id="cartBadge" class="absolute -top-0.5 -right-0.5 bg-indigo-600 text-white text-[11px] font-bold min-w-[20px] h-5 px-1 rounded-full flex items-center justify-center shadow-sm">
+                            0
+                        </span>
+                    </button>
+
+                    <!-- Account / Login Button -->
+                    <button id="authButton" type="button"
+                            class="flex items-center gap-1.5 px-3.5 py-2 text-xs font-bold text-slate-700 bg-slate-100 hover:bg-slate-200 rounded-full transition shrink-0 whitespace-nowrap">
+                        <i data-lucide="user" class="w-4 h-4 text-indigo-600"></i>
+                        <span id="authButtonText">Sign In</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Mobile Search Bar -->
+            <div class="pb-3 md:hidden">
+                <div class="relative w-full">
+                    <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+                    <input type="text" id="mobileSearchInput" placeholder="Search products..."
+                           class="w-full pl-10 pr-4 py-2 bg-slate-100 rounded-full text-sm outline-none focus:ring-2 focus:ring-indigo-500" />
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Page Content -->
+    <main role="main" class="flex-1">
+        @RenderBody()
+    </main>
+
+    <!-- Modern Footer -->
+    <footer class="bg-slate-900 text-slate-300 mt-20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 grid grid-cols-1 md:grid-cols-4 gap-8">
+            <div class="col-span-1 md:col-span-2">
+                <span class="text-xl font-extrabold tracking-tight text-white">
+                    Shopers<span class="text-indigo-400">STOP</span>
+                </span>
+                <p class="mt-3 text-sm text-slate-400 max-w-sm leading-relaxed">
+                    Curated everyday essentials, streetwear, smart devices, and modern accessories built for comfort and durability.
+                </p>
+            </div>
+            <div>
+                <h4 class="text-white font-semibold text-sm uppercase tracking-wider mb-3">Shop</h4>
+                <ul class="space-y-2 text-sm text-slate-400">
+                    <li><a href="/?category=All#products-section" data-quick-cat="All" class="quick-cat-link hover:text-white transition">All Products</a></li>
+                    <li><a href="/?category=Footwear#products-section" data-quick-cat="Footwear" class="quick-cat-link hover:text-white transition">Footwear</a></li>
+                    <li><a href="/?category=Apparel#products-section" data-quick-cat="Apparel" class="quick-cat-link hover:text-white transition">Apparel</a></li>
+                    <li><a href="/?category=Electronics#products-section" data-quick-cat="Electronics" class="quick-cat-link hover:text-white transition">Electronics</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4 class="text-white font-semibold text-sm uppercase tracking-wider mb-3">Support</h4>
+                <ul class="space-y-2 text-sm text-slate-400">
+                    <li><a href="#products-section" class="hover:text-white transition">Track Order</a></li>
+                    <li><a href="#products-section" class="hover:text-white transition">Returns &amp; Exchanges</a></li>
+                    <li><a asp-area="" asp-controller="Home" asp-action="Contact" class="hover:text-white transition">Contact Us</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="border-t border-slate-800 py-5 text-center text-xs text-slate-500">
+            &copy; @DateTime.Now.Year ShopersSTOP. All rights reserved.
+        </div>
+    </footer>
+
+    <!-- Slide-Over Shopping Cart Drawer -->
+    <div id="cartOverlay" class="fixed inset-0 bg-slate-900/50 backdrop-blur-sm z-50 hidden transition-opacity"></div>
+    <aside id="cartDrawer" class="fixed top-0 right-0 h-full w-full max-w-md bg-white z-50 shadow-2xl transform translate-x-full transition-transform duration-300 flex flex-col">
+        <div class="px-6 py-4 border-b border-slate-200 flex items-center justify-between">
+            <h2 class="text-lg font-bold text-slate-900 flex items-center gap-2">
+                <i data-lucide="shopping-bag" class="w-5 h-5 text-indigo-600"></i> Your Cart
+            </h2>
+            <button id="cartCloseBtn" type="button" class="p-2 text-slate-400 hover:text-slate-700 rounded-lg" aria-label="Close Cart">
+                <i data-lucide="x" class="w-5 h-5"></i>
+            </button>
+        </div>
+
+        <div id="cartItemsContainer" class="flex-1 overflow-y-auto p-6 space-y-4"></div>
+
+        <div class="p-6 border-t border-slate-200 bg-slate-50">
+            <div class="flex items-center justify-between text-base font-bold text-slate-900 mb-4">
+                <span>Subtotal</span>
+                <span id="cartSubtotal">₹0</span>
+            </div>
+            <button id="checkoutDemoBtn" type="button" class="w-full py-3.5 px-6 bg-indigo-600 hover:bg-indigo-700 text-white font-semibold rounded-xl shadow-md shadow-indigo-200 transition flex items-center justify-center gap-2">
+                <span>Proceed to Checkout</span>
+                <i data-lucide="arrow-right" class="w-4 h-4"></i>
+            </button>
+        </div>
+    </aside>
+
+    <!-- Login & Register Modal -->
+    <div id="authOverlay" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
+        <div id="authModalCard" class="bg-white w-full max-w-md rounded-2xl shadow-2xl border border-slate-200/80 overflow-hidden">
+            <div class="px-6 pt-6 pb-4 border-b border-slate-100 flex items-center justify-between">
+                <div>
+                    <h2 id="authModalTitle" class="text-xl font-extrabold text-slate-900">Welcome back</h2>
+                    <p id="authModalSubtitle" class="text-xs text-slate-500 mt-0.5">Sign in to access your ShopersSTOP account</p>
+                </div>
+                <button id="authCloseBtn" type="button" class="p-2 text-slate-400 hover:text-slate-700 rounded-lg transition" aria-label="Close modal">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+
+            <div class="px-6 pt-4">
+                <div class="grid grid-cols-2 bg-slate-100 p-1 rounded-xl text-xs font-bold">
+                    <button id="tabLogin" type="button" class="py-2.5 rounded-lg bg-white text-slate-900 shadow-sm transition">
+                        Login
+                    </button>
+                    <button id="tabRegister" type="button" class="py-2.5 rounded-lg text-slate-600 hover:text-slate-900 transition">
+                        Create Account
+                    </button>
+                </div>
+            </div>
+
+            <form id="loginForm" class="p-6 space-y-4">
+                <div>
+                    <label for="loginEmail" class="block text-xs font-bold text-slate-700 mb-1.5">Email Address</label>
+                    <input type="email" id="loginEmail" required placeholder="you@example.com"
+                           class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm outline-none focus:bg-white focus:border-indigo-500 focus:ring-2 focus:ring-indigo-200 transition" />
+                </div>
+
+                <div>
+                    <div class="flex items-center justify-between mb-1.5">
+                        <label for="loginPassword" class="block text-xs font-bold text-slate-700">Password</label>
+                        <button id="forgotPasswordBtn" type="button" class="text-xs font-semibold text-indigo-600 hover:underline">
+                            Forgot password?
+                        </button>
+                    </div>
+                    <div class="relative">
+                        <input type="password" id="loginPassword" required minlength="6" placeholder="••••••••"
+                               class="w-full px-3.5 pr-10 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm outline-none focus:bg-white focus:border-indigo-500 focus:ring-2 focus:ring-indigo-200 transition" />
+                        <button type="button" data-toggle-password="loginPassword"
+                                class="text-slate-400 hover:text-slate-600 absolute right-3 top-1/2 -translate-y-1/2" aria-label="Toggle password">
+                            <i data-lucide="eye" class="w-4 h-4"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <p id="loginError" class="text-xs font-semibold text-rose-600 hidden"></p>
+
+                <button type="submit" class="w-full py-3 px-4 bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-sm rounded-xl shadow-md shadow-indigo-200 transition">
+                    Sign In
+                </button>
+            </form>
+
+            <form id="registerForm" class="p-6 space-y-4 hidden">
+                <div>
+                    <label for="registerName" class="block text-xs font-bold text-slate-700 mb-1.5">Full Name</label>
+                    <input type="text" id="registerName" required minlength="2" placeholder="Your Full Name"
+                           class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm outline-none focus:bg-white focus:border-indigo-500 focus:ring-2 focus:ring-indigo-200 transition" />
+                </div>
+
+                <div>
+                    <label for="registerEmail" class="block text-xs font-bold text-slate-700 mb-1.5">Email Address</label>
+                    <input type="email" id="registerEmail" required placeholder="you@example.com"
+                           class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm outline-none focus:bg-white focus:border-indigo-500 focus:ring-2 focus:ring-indigo-200 transition" />
+                </div>
+
+                <div>
+                    <label for="registerPassword" class="block text-xs font-bold text-slate-700 mb-1.5">Password</label>
+                    <div class="relative">
+                        <input type="password" id="registerPassword" required minlength="6" placeholder="At least 6 characters"
+                               class="w-full px-3.5 pr-10 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm outline-none focus:bg-white focus:border-indigo-500 focus:ring-2 focus:ring-indigo-200 transition" />
+                        <button type="button" data-toggle-password="registerPassword"
+                                class="text-slate-400 hover:text-slate-600 absolute right-3 top-1/2 -translate-y-1/2" aria-label="Toggle password">
+                            <i data-lucide="eye" class="w-4 h-4"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <div>
+                    <label for="registerConfirmPassword" class="block text-xs font-bold text-slate-700 mb-1.5">Confirm Password</label>
+                    <input type="password" id="registerConfirmPassword" required minlength="6" placeholder="Re-enter password"
+                           class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm outline-none focus:bg-white focus:border-indigo-500 focus:ring-2 focus:ring-indigo-200 transition" />
+                </div>
+
+                <p id="registerError" class="text-xs font-semibold text-rose-600 hidden"></p>
+
+                <button type="submit" class="w-full py-3 px-4 bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-sm rounded-xl shadow-md shadow-indigo-200 transition">
+                    Create Account
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Floating AI Shopping Assistant -->
+    <div class="fixed bottom-5 left-5 z-40">
+        <div id="aiChatWindow" class="hidden mb-3 w-80 sm:w-96 bg-white rounded-2xl shadow-2xl border border-slate-200 overflow-hidden flex-col">
+            <div class="bg-slate-900 text-white px-4 py-3.5 flex items-center justify-between">
+                <div class="flex items-center gap-2.5">
+                    <div class="w-8 h-8 rounded-lg bg-indigo-600 flex items-center justify-center">
+                        <i data-lucide="sparkles" class="w-4 h-4 text-white"></i>
+                    </div>
+                    <div>
+                        <h3 class="text-sm font-bold leading-none">ShopersSTOP AI</h3>
+                        <span class="text-[11px] text-emerald-400 font-medium">Online • Style &amp; Product Helper</span>
+                    </div>
+                </div>
+                <button id="aiChatCloseBtn" type="button" class="text-slate-400 hover:text-white p-1" aria-label="Close AI chat">
+                    <i data-lucide="x" class="w-4 h-4"></i>
+                </button>
+            </div>
+
+            <div id="aiMessages" class="p-4 h-72 overflow-y-auto space-y-3 bg-slate-50 text-xs">
+                <div class="bg-white border border-slate-200/80 text-slate-700 p-3 rounded-2xl rounded-tl-sm shadow-sm">
+                    Hi! Ask me for outfit ideas, sneaker recommendations, smartwatches, phones, or TVs.
+                </div>
+            </div>
+
+            <div class="px-3 py-2 bg-white border-t border-slate-100 flex gap-1.5 overflow-x-auto">
+                <button type="button" data-ai-prompt="Best sneakers under ₹4,000?" class="ai-chip shrink-0 px-2.5 py-1 bg-indigo-50 text-indigo-700 hover:bg-indigo-100 rounded-full text-[11px] font-semibold transition">
+                    Sneakers &lt; ₹4k
+                </button>
+                <button type="button" data-ai-prompt="Suggest a casual winter outfit" class="ai-chip shrink-0 px-2.5 py-1 bg-indigo-50 text-indigo-700 hover:bg-indigo-100 rounded-full text-[11px] font-semibold transition">
+                    Winter Outfit
+                </button>
+                <button type="button" data-ai-prompt="Show smartwatch, phone, and TV options" class="ai-chip shrink-0 px-2.5 py-1 bg-indigo-50 text-indigo-700 hover:bg-indigo-100 rounded-full text-[11px] font-semibold transition">
+                    Electronics
+                </button>
+            </div>
+
+            <form id="aiChatForm" class="p-3 bg-white border-t border-slate-200 flex items-center gap-2">
+                <input type="text" id="aiChatInput" placeholder="Ask for recommendations..." required
+                       class="flex-1 px-3 py-2 bg-slate-100 rounded-xl text-xs outline-none focus:bg-white focus:ring-2 focus:ring-indigo-500" />
+                <button type="submit" id="aiSendBtn" class="p-2 bg-indigo-600 hover:bg-indigo-700 text-white rounded-xl transition" aria-label="Send message">
+                    <i data-lucide="send" class="w-4 h-4"></i>
+                </button>
+            </form>
+        </div>
+
+        <button id="aiChatToggleBtn" type="button"
+                class="flex items-center gap-2 px-4 py-3 bg-slate-900 hover:bg-indigo-600 text-white text-xs font-bold rounded-full shadow-xl transition-all">
+            <i data-lucide="sparkles" class="w-4 h-4 text-amber-400"></i>
+            <span>Ask AI Stylist</span>
+        </button>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="fixed bottom-5 right-5 bg-slate-900 text-white px-4 py-3 rounded-xl shadow-lg text-sm font-medium flex items-center gap-2.5 transform translate-y-20 opacity-0 transition-all duration-300 z-50">
+        <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-400"></i>
+        <span id="toastMessage">Added to cart</span>
+    </div>
+
+    <script src="~/js/storefront.js" asp-append-version="true"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

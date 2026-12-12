@@ -1,0 +1,182 @@
+﻿@{
+    ViewData["Title"] = "ShopersSTOP";
+}
+
+<section class="hero">
+    <div class="hero-content">
+        <span class="badge-sale">🔥 Biggest Sale of the Year</span>
+
+        <h1>Shop Smarter with ShopersSTOP</h1>
+
+        <p>
+            Discover electronics, fashion, accessories and AI-powered
+            product recommendations.
+        </p>
+
+        <div class="hero-buttons">
+            <a asp-controller="Products"
+               asp-action="Index"
+               class="btn-shop">
+                Shop Now
+            </a>
+
+            <button class="btn-ai">
+                🤖 AI Assistant
+            </button>
+        </div>
+    </div>
+</section>
+
+<section class="categories">
+
+    <h2>Shop By Category</h2>
+
+    <div class="category-grid">
+
+        <div class="category-card">
+            <h3>📱</h3>
+            <p>Mobiles</p>
+        </div>
+
+        <div class="category-card">
+            <h3>💻</h3>
+            <p>Laptops</p>
+        </div>
+
+        <div class="category-card">
+            <h3>🎧</h3>
+            <p>Audio</p>
+        </div>
+
+        <div class="category-card">
+            <h3>⌚</h3>
+            <p>Watches</p>
+        </div>
+
+        <div class="category-card">
+            <h3>👕</h3>
+            <p>Fashion</p>
+        </div>
+
+        <div class="category-card">
+            <h3>🕹️</h3>
+            <p>Gaming</p>
+        </div>
+
+    </div>
+
+</section>
+<section class="products">
+
+    <h2>Trending Products</h2>
+
+    <div class="product-grid">
+
+        <!-- iPhone -->
+
+        <div class="product-card">
+
+            <div class="product-image">
+                📱
+            </div>
+
+            <h4>iPhone 15</h4>
+
+            <p class="price">₹79,999</p>
+
+            <a asp-controller="Cart"
+               asp-action="Add"
+               asp-route-productId="1"
+               class="btn btn-primary w-100">
+                Add To Cart
+            </a>
+
+        </div>
+
+        <!-- MacBook -->
+
+        <div class="product-card">
+
+            <div class="product-image">
+                💻
+            </div>
+
+            <h4>MacBook Air</h4>
+
+            <p class="price">₹99,999</p>
+
+            <a asp-controller="Cart"
+               asp-action="Add"
+               asp-route-productId="2"
+               class="btn btn-primary w-100">
+                Add To Cart
+            </a>
+
+        </div>
+
+        <!-- Watch -->
+
+        <div class="product-card">
+
+            <div class="product-image">
+                ⌚
+            </div>
+
+            <h4>Smart Watch</h4>
+
+            <p class="price">₹4,999</p>
+
+            <a asp-controller="Cart"
+               asp-action="Add"
+               asp-route-productId="3"
+               class="btn btn-primary w-100">
+                Add To Cart
+            </a>
+
+        </div>
+
+        <!-- Headphones -->
+
+        <div class="product-card">
+
+            <div class="product-image">
+                🎧
+            </div>
+
+            <h4>Headphones</h4>
+
+            <p class="price">₹2,999</p>
+
+            <a asp-controller="Cart"
+               asp-action="Add"
+               asp-route-productId="4"
+               class="btn btn-primary w-100">
+                Add To Cart
+            </a>
+
+        </div>
+
+    </div>
+
+</section>
+
+<section class="ai-section">
+
+    <h2>🤖 AI Shopping Assistant</h2>
+
+    <p>
+        Ask AI to recommend products based on your budget and needs.
+    </p>
+
+    <div class="ai-box">
+
+        <input type="text"
+               placeholder="Best phone under ₹50,000">
+
+        <button>
+            Ask AI
+        </button>
+
+    </div>
+
+</section>

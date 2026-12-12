@@ -1,0 +1,37 @@
+﻿@{
+    ViewData["Title"] = "Register";
+}
+
+<div class="login-page">
+
+    <div class="login-card">
+
+        <h1>Create Account</h1>
+
+        <form asp-controller="Account"
+              asp-action="Register"
+              method="post">
+
+            <input name="name"
+                   class="form-control mb-3"
+                   placeholder="Full Name">
+
+            <input name="email"
+                   class="form-control mb-3"
+                   placeholder="Email">
+
+            <input name="password"
+                   type="password"
+                   class="form-control mb-3"
+                   placeholder="Password">
+
+            <button class="login-btn">
+                Register
+            </button>
+
+        </form>
+
+    </div>
+
+</div>
+</div>

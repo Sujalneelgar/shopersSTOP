@@ -1,0 +1,344 @@
+:root {
+    --primary: #4f46e5;
+    --secondary: #7c3aed;
+    --accent: #ec4899;
+    --success: #22c55e;
+    --dark: #0f172a;
+    --light: #f8fafc;
+}
+
+body {
+    background: #f8fafc;
+    font-family: 'Segoe UI',sans-serif;
+    overflow-x: hidden;
+}
+
+/* HERO */
+
+.hero {
+    min-height: 85vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    background: linear-gradient( 135deg, #4f46e5, #7c3aed, #ec4899 );
+    color: white;
+    margin: 20px;
+    border-radius: 30px;
+    box-shadow: 0 20px 60px rgba(79,70,229,.3);
+}
+
+    .hero h1 {
+        font-size: 5rem;
+        font-weight: 800;
+    }
+
+    .hero p {
+        font-size: 1.4rem;
+        opacity: .9;
+    }
+
+/* BUTTONS */
+
+.btn-shop {
+    background: white;
+    color: #4f46e5;
+    padding: 15px 35px;
+    border-radius: 15px;
+    text-decoration: none;
+    font-weight: 700;
+    margin-right: 10px;
+}
+
+.btn-ai {
+    background: #22c55e;
+    color: white;
+    border: none;
+    padding: 15px 35px;
+    border-radius: 15px;
+}
+
+/* CATEGORY */
+
+.category-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit,minmax(200px,1fr));
+    gap: 25px;
+    margin-top: 40px;
+}
+
+.category-card {
+    border-radius: 20px;
+    text-align: center;
+    padding: 30px;
+    transition: .3s;
+    box-shadow: 0 10px 25px rgba(0,0,0,.08);
+}
+
+    .category-card:hover {
+        transform: translateY(-10px);
+    }
+
+    .category-card:nth-child(1) {
+        background: #dbeafe;
+    }
+
+    .category-card:nth-child(2) {
+        background: #dcfce7;
+    }
+
+    .category-card:nth-child(3) {
+        background: #fef3c7;
+    }
+
+    .category-card:nth-child(4) {
+        background: #ede9fe;
+    }
+
+    .category-card:nth-child(5) {
+        background: #fce7f3;
+    }
+
+    .category-card:nth-child(6) {
+        background: #cffafe;
+    }
+
+    .category-card h3 {
+        font-size: 4rem;
+    }
+
+/* PRODUCTS */
+
+.product-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit,minmax(260px,1fr));
+    gap: 30px;
+}
+
+.product-card {
+    background: white;
+    border-radius: 25px;
+    overflow: hidden;
+    box-shadow: 0 15px 35px rgba(0,0,0,.07);
+    transition: .3s;
+}
+
+    .product-card:hover {
+        transform: translateY(-12px);
+    }
+
+.product-image {
+    height: 230px;
+    background: linear-gradient( 135deg, #dbeafe, #ede9fe );
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 5rem;
+}
+
+.product-card h4 {
+    padding: 15px 20px 0;
+}
+
+.price {
+    color: #22c55e;
+    font-size: 1.3rem;
+    font-weight: 700;
+    padding-left: 20px;
+}
+
+.product-card button {
+    margin: 15px;
+    border: none;
+    background: #4f46e5;
+    color: white;
+    width: calc(100% - 30px);
+    padding: 14px;
+    border-radius: 12px;
+}
+
+/* AI SECTION */
+
+.ai-section {
+    margin-top: 80px;
+    padding: 60px;
+    border-radius: 30px;
+    background: white;
+    box-shadow: 0 10px 30px rgba(0,0,0,.08);
+}
+
+.ai-box {
+    margin-top: 25px;
+    display: flex;
+    gap: 10px;
+}
+
+    .ai-box input {
+        flex: 1;
+        padding: 18px;
+        border-radius: 15px;
+        border: 1px solid #ddd;
+    }
+
+    .ai-box button {
+        background: #22c55e;
+        color: white;
+        border: none;
+        padding: 18px 35px;
+        border-radius: 15px;
+    }
+
+/* FLOATING AI */
+
+.ai-float {
+    position: fixed;
+    right: 30px;
+    bottom: 30px;
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    background: linear-gradient( 135deg, #4f46e5, #ec4899 );
+    color: white;
+    font-size: 35px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    box-shadow: 0 10px 35px rgba(0,0,0,.25);
+}
+
+/* MOBILE */
+
+@media(max-width:768px) {
+
+    .hero h1 {
+        font-size: 2.8rem;
+    }
+
+    .ai-box {
+        flex-direction: column;
+    }
+}
+.login-page {
+    min-height: 90vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient( 135deg, #4f46e5, #7c3aed, #ec4899 );
+}
+
+.login-card {
+    background: white;
+    padding: 50px;
+    width: 100%;
+    max-width: 450px;
+    border-radius: 30px;
+    text-align: center;
+    box-shadow: 0 20px 40px rgba(0,0,0,.2);
+}
+
+.login-btn {
+    width: 100%;
+    padding: 15px;
+    border: none;
+    background: #4f46e5;
+    color: white;
+    border-radius: 12px;
+    font-weight: bold;
+}
+.login-wrapper {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient( 135deg, #4f46e5, #7c3aed, #ec4899 );
+}
+
+.glass-card {
+    width: 100%;
+    max-width: 450px;
+    padding: 40px;
+    border-radius: 30px;
+    background: rgba(255,255,255,.15);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid rgba(255,255,255,.25);
+    box-shadow: 0 20px 50px rgba(0,0,0,.25);
+    text-align: center;
+    color: white;
+}
+
+    .glass-card h1 {
+        font-weight: 700;
+        margin-bottom: 10px;
+    }
+
+.modern-input {
+    width: 100%;
+    padding: 15px;
+    border-radius: 15px;
+    border: none;
+    margin-top: 15px;
+    background: rgba(255,255,255,.15);
+    color: white;
+}
+
+    .modern-input::placeholder {
+        color: white;
+    }
+
+.login-button {
+    width: 100%;
+    padding: 15px;
+    border: none;
+    border-radius: 15px;
+    background: white;
+    color: #4f46e5;
+    font-weight: 700;
+    margin-top: 20px;
+}
+
+.divider {
+    margin: 20px 0;
+    color: white;
+}
+
+.google-btn {
+    width: 100%;
+    padding: 14px;
+    border: none;
+    border-radius: 15px;
+    background: white;
+    margin-bottom: 10px;
+}
+
+.apple-btn {
+    width: 100%;
+    padding: 14px;
+    border: none;
+    border-radius: 15px;
+    background: black;
+    color: white;
+}
+
+.signup-link {
+    margin-top: 20px;
+}
+
+    .signup-link a {
+        color: white;
+        font-weight: bold;
+    }
+
+@media(max-width:768px) {
+
+    .glass-card {
+        width: 90%;
+        padding: 30px;
+    }
+}
+.card-img-top {
+    height: 250px;
+    width: 100%;
+    object-fit: contain;
+    background: white;
+}

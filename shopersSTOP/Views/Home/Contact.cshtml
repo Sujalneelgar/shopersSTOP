@@ -1,0 +1,132 @@
+﻿@{
+    ViewData["Title"] = "Contact Us";
+}
+
+<section class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+    <!-- Page Header -->
+    <div class="text-center max-w-2xl mx-auto mb-12">
+        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-indigo-50 text-indigo-600 border border-indigo-200/80 mb-3">
+            Customer Support &amp; Inquiries
+        </span>
+        <h1 class="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight">
+            Get in Touch
+        </h1>
+        <p class="mt-3 text-sm sm:text-base text-slate-500">
+            Have a question about an order, product specs, or collaboration? Reach out directly and I will get back to you within 24 hours.
+        </p>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-5 gap-8 items-start">
+        <!-- Direct Contact Details Card -->
+        <div class="lg:col-span-2 bg-slate-900 text-white rounded-2xl p-7 shadow-xl space-y-6">
+            <div>
+                <h2 class="text-lg font-bold">Contact Information</h2>
+                <p class="text-xs text-slate-400 mt-1">Direct channels for ShopersSTOP support</p>
+            </div>
+
+            <div class="space-y-4 text-sm">
+                <div class="flex items-start gap-3.5">
+                    <div class="p-2.5 bg-indigo-600/20 text-indigo-400 rounded-xl shrink-0">
+                        <i data-lucide="user" class="w-5 h-5"></i>
+                    </div>
+                    <div>
+                        <p class="text-xs text-slate-400 uppercase tracking-wider font-semibold">Founder &amp; Developer</p>
+                        <p class="font-bold text-white mt-0.5">Sujal Neelgar</p>
+                    </div>
+                </div>
+
+                <div class="flex items-start gap-3.5">
+                    <div class="p-2.5 bg-indigo-600/20 text-indigo-400 rounded-xl shrink-0">
+                        <i data-lucide="mail" class="w-5 h-5"></i>
+                    </div>
+                    <div>
+                        <p class="text-xs text-slate-400 uppercase tracking-wider font-semibold">Email</p>
+                        <a href="mailto:sujalneelgar9@gmail.com" class="font-bold text-indigo-300 hover:text-white transition mt-0.5 block">
+                            sujalneelgar9@gmail.com
+                        </a>
+                    </div>
+                </div>
+
+                <div class="flex items-start gap-3.5">
+                    <div class="p-2.5 bg-indigo-600/20 text-indigo-400 rounded-xl shrink-0">
+                        <i data-lucide="map-pin" class="w-5 h-5"></i>
+                    </div>
+                    <div>
+                        <p class="text-xs text-slate-400 uppercase tracking-wider font-semibold">Location</p>
+                        <p class="font-bold text-white mt-0.5">Bengaluru, Karnataka, India</p>
+                    </div>
+                </div>
+
+                <div class="flex items-start gap-3.5">
+                    <div class="p-2.5 bg-indigo-600/20 text-indigo-400 rounded-xl shrink-0">
+                        <i data-lucide="clock" class="w-5 h-5"></i>
+                    </div>
+                    <div>
+                        <p class="text-xs text-slate-400 uppercase tracking-wider font-semibold">Support Hours</p>
+                        <p class="font-bold text-white mt-0.5">Mon – Sat, 10:00 AM – 7:00 PM IST</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="pt-4 border-t border-slate-800">
+                <a href="mailto:sujalneelgar9@gmail.com?subject=ShopersSTOP%20Inquiry"
+                   class="w-full py-3 px-4 bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-bold rounded-xl transition flex items-center justify-center gap-2">
+                    <i data-lucide="send" class="w-4 h-4"></i>
+                    <span>Email Directly</span>
+                </a>
+            </div>
+        </div>
+
+        <!-- Interactive Message Form -->
+        <div class="lg:col-span-3 bg-white rounded-2xl border border-slate-200/80 p-7 shadow-sm">
+            <h2 class="text-lg font-extrabold text-slate-900 mb-1">Send a Message</h2>
+            <p class="text-xs text-slate-500 mb-6">Fill out the form below and we will reply to your email.</p>
+
+            <form id="contactForm" class="space-y-4">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                        <label for="contactName" class="block text-xs font-bold text-slate-700 mb-1.5">Your Name</label>
+                        <input type="text" id="contactName" required placeholder="Enter your name"
+                               class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm outline-none focus:bg-white focus:border-indigo-500 focus:ring-2 focus:ring-indigo-200 transition" />
+                    </div>
+                    <div>
+                        <label for="contactEmail" class="block text-xs font-bold text-slate-700 mb-1.5">Your Email</label>
+                        <input type="email" id="contactEmail" required placeholder="you@example.com"
+                               class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm outline-none focus:bg-white focus:border-indigo-500 focus:ring-2 focus:ring-indigo-200 transition" />
+                    </div>
+                </div>
+
+                <div>
+                    <label for="contactSubject" class="block text-xs font-bold text-slate-700 mb-1.5">Topic</label>
+                    <select id="contactSubject"
+                            class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm outline-none focus:bg-white focus:border-indigo-500 focus:ring-2 focus:ring-indigo-200 transition">
+                        <option value="Order Support">Order Support</option>
+                        <option value="Product Question">Product Question</option>
+                        <option value="Returns & Refunds">Returns &amp; Refunds</option>
+                        <option value="General Inquiry">General Inquiry</option>
+                    </select>
+                </div>
+
+                <div>
+                    <label for="contactMessage" class="block text-xs font-bold text-slate-700 mb-1.5">Message</label>
+                    <textarea id="contactMessage" rows="4" required placeholder="How can I help you?"
+                              class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm outline-none focus:bg-white focus:border-indigo-500 focus:ring-2 focus:ring-indigo-200 transition"></textarea>
+                </div>
+
+                <button type="submit"
+                        class="w-full sm:w-auto px-6 py-3 bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-sm rounded-xl shadow-md shadow-indigo-200 transition flex items-center justify-center gap-2">
+                    <i data-lucide="send" class="w-4 h-4"></i>
+                    <span>Send Message</span>
+                </button>
+            </form>
+        </div>
+    </div>
+</section>
+
+@section Scripts {
+    <script>
+        if (typeof refreshIcons === "function") {
+            refreshIcons();
+        }
+    </script>
+}
